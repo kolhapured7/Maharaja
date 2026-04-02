@@ -1,0 +1,102 @@
+
+        @media (max-width: 768px) {
+
+    body {
+        margin: 0;
+    }
+
+    .navigation {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .navigation h2,
+    .navigation h3 {
+        width: 100%;
+        text-align: center;
+        margin: 5px 0;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navigation a {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+    /* Main page full width */
+    .page {
+        width: 100%;
+        height: auto;
+        float: none;
+    }
+
+    /* Grid becomes 1 column */
+    .grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+        padding: 10px;
+    }
+
+    /* Cards resize */
+    .cards {
+        width: 90%;
+        height: auto;
+        margin: auto;
+    }
+
+    .cards img {
+        width: 100%;
+        height: auto;
+    }
+
+    /* Head text smaller */
+    .head h3 {
+        font-size: 14px;
+    }
+
+    /* Popup center on screen */
+    .popup {
+        width: 90%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+    }
+
+    /* Shipping section spacing */
+    .shipping {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+/* ================= TABLET VIEW ================= */
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards {
+        width: 90%;
+    }
+
+    .navigation {
+        width: 25%;
+    }
+
+    .page {
+        width: 75%;
+    }
+}

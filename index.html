@@ -1,0 +1,839 @@
+<html>
+
+<head>
+    <style>
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700;900&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+        
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+</style>
+    <title>Shopping Store</title>
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   
+   <style>
+    
+        html {
+            scroll-behavior: smooth;
+        }
+        
+    .header h1 {
+        font-family: "Playfair Display", serif;
+        font-optical-sizing: auto;
+        font-weight: weight;
+        font-style: normal;
+    padding: 10px; 
+    }
+
+        body h1 {
+  font-family: "Cinzel Decorative", serif;
+  font-weight: 400;
+  font-style: normal;
+        }
+
+        .login-box {
+            background: white;
+            padding: 30px;
+            width: 320px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+       .login-box h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+
+        .msg {
+            text-align: center;
+            margin-top: 10px;
+            font-size: 14px;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .success {
+            color: green;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0056b3;
+        }
+
+        .page {
+            display: flex;
+            flex-direction: column;
+            height: 850vh;
+            width: 75vw;
+            background-color: rgb(251, 244, 233);
+            gap: 20px;
+            float: right;
+
+
+        }
+
+        .navigation {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            width: 20vw;
+            background-color: rgb(6, 6, 68);
+            padding: 20px;
+            text-align: center;
+            position: fixed;
+            float: left;
+            font-family: "Playfair Display", serif;
+            font-optical-sizing: auto;
+             font-weight: weight;
+            font-style: normal;
+}
+
+        .gender {
+            display: flex; 
+            gap: 100px;
+            justify-content: space-between;
+        }
+
+        h3 {
+            color: rgb(255, 255, 255);
+        }
+
+        h3:active {
+            color: #bdc7df;
+        }
+
+        .navigation a {
+            background-color: rgb(250, 249, 248);
+            border: solid 1px rgb(21, 95, 255);
+            border-radius: 40px;
+            padding: 15px;
+            text-decoration: none;
+            color: black;
+        }
+
+
+        .navigation a:hover {
+            background-color: rgb(28, 28, 76);
+            color: #f3f9ff;
+            border: solid 2px white;
+            box-shadow: 2px 2px 2px white;
+        }
+
+        nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .head {
+            background-color: #041E3A;
+            color: #DCDFE3;
+            height: 50px;
+            padding-bottom: 3px;
+            font-family: 'Times New Roman', Times, serif;
+            text-align: center;
+
+        }
+
+        button {
+
+            margin-top: 20px;
+            height: 30px;
+            width: 120px;
+            color: rgb(255, 251, 246);
+            background-color: #060644;
+            border-radius: 15px;
+        }
+
+        button:active {
+            background-color: rgb(226, 168, 61);
+            color: #041E3A;
+            border: none;
+        }
+
+        .center {}
+
+        .right {
+            position: absolute;
+            right: 20px;
+            color: #041E3A;
+        }
+
+        .head a {
+            color: #f4f9ff;
+            text-decoration: underline;
+            margin-left: 20px;
+
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 20px;
+            justify-items: center;
+            text-align: center;
+        }
+
+        .grid h1 {
+            color: #041E3A;
+            font-weight: bold;
+            font-size: 40px;
+        }
+
+        .lables {
+            text-align: center;
+            padding: min(5em,30%);
+            
+
+        }
+
+        .lables-acc {
+            margin-top: 40px;
+            background-color: rgb(81, 63, 36);
+            color: rgb(233, 225, 214);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .cards {
+            background-color: #ffffff;
+            height: 430px;
+            width: 300px;
+            margin-top: 40px;
+            border-radius: 15px;
+            margin-right: 30px;
+            text-align: center;
+            padding: 10px;
+            color: black;
+            transition: all 0.3s ease;
+        }
+
+        .cards:hover {
+            transform: scale(1.0.5);
+            box-shadow: 10px 10px 9px rgb(165, 142, 107);
+        }
+
+        .cards img {
+            height: 300px;
+            width: 250px;
+
+            border-radius: 8px;
+        }
+
+        .cards h4 {
+            line-height: 1.2;
+        }
+
+        .cards p {
+            margin: 0;
+            line-height: 0;
+            color: rgb(118, 110, 100);
+        }
+
+        section {
+            scroll-margin-top: 10px;
+        }
+
+        .popup {
+            position: fixed;
+            top: 58%;
+            left: 85%;
+            transform: translate(-50%, -50%);
+            width: 320px;
+            padding: 20px;
+            background: #060644;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+            text-align: center;
+            line-height: 0.9;
+
+        }
+
+        .popup h1 {
+            color: antiquewhite;
+            margin-top: 0;
+        }
+
+        .popup label {
+            color: #bdc7df;
+            text-align:left ;
+        }
+
+        .popup h2 {
+            margin: 0;
+            color: rgb(255, 233, 203);
+        }
+
+        .popup h3 {
+            margin: 0.5;
+        }
+
+        .popup select,
+        .popup input {
+            width: 100%;
+            padding: 6px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+        }
+
+        .popup-img {
+            width: 100%;
+            height: 350px;
+            border-radius: 8px;
+
+        }
+        .popup form{
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+             }
+
+             .actions button{
+               background-color: bisque;
+               color:#060644 ;
+             }
+
+             .actions button:active{
+                border: 2px solid #060644 ;
+             }
+
+        .shipping {
+            padding: 30px;
+            color: rgb(6, 6, 68);
+            margin-top: 40px;
+            border-radius: 15px;
+            text-align: start;
+            transition: background-color 1s ease;
+            border: dashed 2px rgb(6, 6, 68);
+
+        }
+
+        .shipping:hover {
+
+            background-color: rgb(6, 6, 68);
+            color: rgb(247, 235, 219);
+
+        }
+           
+  @media (max-width: 768px) {
+
+    body {
+        margin: 0;
+    }
+
+    .navigation {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: column;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .navigation h2,
+    .navigation h3 {
+        width: 100%;
+        text-align: center;
+        margin: 5px 0;
+    }
+
+    nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .navigation a {
+        padding: 8px 12px;
+        font-size: 12px;
+    }
+
+
+    .page {
+        width: 100%;
+        height: auto;
+        float: none;
+    }
+
+  
+    .grid {
+        grid-template-columns: repeat(1,1fr);
+        gap: 15px;
+        padding: 10px;
+    }
+
+    
+    .cards {
+        width: 90%;
+        height: auto;
+        margin-right: 10%;
+    }
+
+    .cards img {
+        width: 100%;
+        height: auto;
+    }
+
+    
+    .head h3 {
+        font-size: 14px;
+    }
+
+    
+    .popup {
+        width: 90%;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        margin-right: 10%;
+    }
+
+    
+    .shipping {
+        padding: 15px;
+        font-size: 14px;
+    }
+}
+
+
+
+@media (min-width: 769px) and (max-width: 1024px) {
+
+   .page{
+    width: 100%;
+   }
+    .grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cards {
+        width: 90%;
+    }
+
+    .navigation {
+        width: 25%;
+    }
+
+    .page {
+        width: 75%;
+    }
+}
+
+       
+    </style>
+
+</head>
+
+<body>
+    <div class="header">
+    <center>
+        <h1>Maharaja</h1>
+
+    </center>
+    </div>
+    <hr>
+
+    <div class="navigation">
+        <h3 style="margin-left:140px;"><nav><a href="#log">login </a></nav></h3>
+
+        <h2 style="color: aliceblue;">----- Mens Collections -----</h2>
+
+        <br>
+        <br><br><br>
+        <nav>
+            <a href=" #new-arrivas">New Arrivals</a>
+            <br>
+            <a href="#most-popular">Most Popular</a>
+            <br>
+            <a href="#polos">Polos</a>
+            <br>
+            <a href="#tshirts">T-shirts</a>
+            <br>
+            <a href="#accessory">Accessory</a>
+            <br>
+            <a href="#shoes">Shoes</a>
+        </nav>
+    </div>
+    <div class="container">
+
+    </div>
+
+    <div class="page">
+        <div class="head">
+            <div class="center">
+                <h3>Free standard Delivery</h><a href="#shipping">Details</a>
+            </div>
+        </div>
+        <div class="lables">
+            <section id="new-arrivas">
+                <h1>New Arriavals --</h1>
+                <div class="grid">
+                    <div class="cards">
+                        <img src="newa1.jpg" alt="suit1">
+                        <h4>Hand Tailored (Royal Ascend )</h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('newa1.jpg','Royal Ascend','$1199.99')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="newa4.jpg" alt="suit2">
+                        <h4> Firenze Classic </h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('newa4.jpg','Firenze Classic','$1000.99')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="new3.jpg" alt="suit3">
+                        <h4> Titan Thread Suit </h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('new3.jpg','Titan Thread Suit','$1299.99')">Buy</button>
+
+                    </div>
+                    <div class="cards">
+                        <img src="newww.webp" alt="suit1">
+                        <h4>The Iconic Doeskin Blazer</h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('newww.webp','The Iconic Doeskin Blazer','$1199.99')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="image4.avif" alt="suit2">
+                        <h4> Vogue </h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('image4.avif','Vogue','$1599.99')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="img6.avif" alt="suit3">
+                        <h4> Stript Wool Suit </h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('img6.avif','Stript Wool Suit','$1399.99')">Buy</button>
+                    </div>
+                </div>
+            </section>
+
+        </div>
+        <div class="lables">
+            <section id="most-popular">
+                <h1>Most Popular --</h1>
+        </div>
+        <div class="grid">
+            <div class="cards">
+                <img src="mostp1.jpg" alt="mp1">
+                <h4>Adventures Hipop</h4>
+                <p>By Maharaja</p>
+                <button onclick="openPopup('mostp1.jpg','Adventures Hipop','$999.99')">Buy</button>
+            </div>
+            <div class="cards">
+                <img src="mostpm.avif" alt="mp2">
+                <h4> Vanguard Suit </h4>
+                <p>By Maharaja</p>
+                <button onclick="openPopup('mostpm.avif','Vanguard Suit','$1799.99')">Buy</button>
+            </div>
+            <div class="cards">
+                <img src="mostp2.avif" alt="mp3">
+                <h4>Prime Luxe Suit </h4>
+                <p>By Maharaja</p>
+                <button onclick="openPopup('mostp2.avif','Prime Luxe Suit','$1499.99')">Buy</button>
+            </div>
+        </div>
+        </section>
+        <div class="lables">
+            <section id="polos"></section>
+            <h1>Polos --</h1>
+        </div>
+        <div class="grid">
+            <div class="cards">
+                <img src="polos2.jpg" alt="p1">
+                <h4>Linen Co </h4>
+                <p>By Maharaja</p>
+                <button onclick="openPopup('polos2.jpg','Linen Co','$599.99')">Buy</button>
+            </div>
+            <div class="cards">
+                <img src="polos1.1.webp" alt="p2">
+                <h4>Genz Edtion</h4>
+                <p>By Maharaja</p>
+                <button onclick="openPopup('polos1.1.webp','Genz Edtion','$799.99')">Buy</button>
+            </div>
+            <div class="cards">
+                <img src="polos3.jpg" alt="p3">
+                <h4>Strips Elegance </h4>
+                <p>By Maharaja</p>
+                <button onclick="openPopup('polos3.jpg','Strips Elegance','$499.99')">Buy</button>
+            </div>
+        </div>
+        </section>
+
+        <div class="lables">
+            <section id="tshirts">
+                <h1>T shirts --</h1>
+                <div class="grid">
+                    <div class="cards">
+                        <img src="tshirt1.jpg" alt="suit1">
+                        <h4>Orivo Black</h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('tshirt1.jpg','Orivo Black','$499.80')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="tshirts2.jpg" alt="suit2">
+                        <h4> Prestige Wear </h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('tshirts2.jpg','Prestige Wear','$699.80')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="tshirts3.jpg" alt="suit3">
+                        <h4>Old Money</h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('tshirts3.jpg','Old Money','$699.80')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="tshirt4.jpg" alt="suit1">
+                        <h4>Flexx</h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('tshirt4.jpg','Flexx','$599.99')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="tshirt5.jpg" alt="suit2">
+                        <h4> StreetVibe Tee</h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('tshirt5.jpg','StreetVibe Tee','$499.80')">Buy</button>
+                    </div>
+                    <div class="cards">
+                        <img src="tshirt6.jpg" alt="suit3">
+                        <h4> Yelove </h4>
+                        <p>By Maharaja</p>
+                        <button onclick="openPopup('tshirt6.jpg','Yelove','$77.77')">Buy</button>
+                    </div>
+                </div>
+            </section>
+
+            <div class="lables-acc">
+                <section id="accessory">
+                    <h1>Accessory --</h1>
+                    <div class="grid">
+                        <div class="cards">
+                            <img src="acc1.jpg" alt="suit1">
+                            <h4>Leather Backpack</h4>
+                            <p>By Maharaja</p>
+                            <button onclick="openPopup('acc1.jpg','Leather Backpack','$899.95')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="acc6.avif" alt="suit2">
+                            <h4> Classic Wallet </h4>
+                            <p>By Maharaja</p>
+                            <button onclick="openPopup('acc6.avif','Classic Wallet','$399.95')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="acc2.jpg" alt="suit3">
+                            <h4>European Handbag</h4>
+                            <p>By Maharaja</p>
+                            <button onclick="openPopup('acc2.jpg','European Handbag','$799.95')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="acc5.avif" alt="suit1">
+                            <h4>Elegent Blend</h4>
+                            <p>By Maharaja</p>
+                            <button onclick="openPopup('acc5.avif','Elegent Blend','$699.95')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="acc3.jpg" alt="suit2">
+                            <h4> Beige Chino</h4>
+                            <p>By Maharaja</p>
+                            <button onclick="openPopup('acc3.jpg','Beige Chino','299.95')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="acccc.jpg" alt="suit3">
+                            <h4> Yelove Tote bag </h4>
+                            <p>By Maharaja</p>
+                            <button onclick="openPopup('acccc.jpg','Yelove Tote bag ','$77.77')">Buy</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <div class="lables">
+                <section id="shoes">
+                    <h1>Shoes --</h1>
+                    <div class="grid">
+                        <div class="cards">
+                            <img src="sho1.jpg" alt="suit1">
+                            <h4>Orivo Heritage Suede</h4>
+                            <p>By Maharaja</p> <button
+                                onclick="openPopup('sho1.jpg','Orivo Heritage Suede','$299.88')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="sho2.jpg" alt="suit2">
+                            <h4> Heritage Court III </h4>
+                            <p>By Maharaja</p> <button
+                                onclick="openPopup('sho2.jpg',' Heritage Court III','$299.88')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="sho5.jpg" alt="suit3">
+                            <h4>Maesta Calfskin</h4>
+                            <p>By Maharaja</p> <button
+                                onclick="openPopup('sho5.jpg','Maesta Calfskin','$899.88')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="sho4.jpg" alt="suit1">
+                            <h4>Leather Snek</h4>
+                            <p>By Maharaja</p> <button
+                                onclick="openPopup('sho4.jpg','Leather Snek','$349.88')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="sho3.jpg" alt="suit2">
+                            <h4> Penny loafer</h4>
+                            <p>By Maharaja</p> <button
+                                onclick="openPopup('sho3.jpg',' Penny loafer','$899.88')">Buy</button>
+                        </div>
+                        <div class="cards">
+                            <img src="sho6.jpg" alt="suit3">
+                            <h4>Patent Oxford</h4>
+                            <p>By Maharaja</p> <button
+                                onclick="openPopup('sho6.jpg','Patent Oxford','$699.88')">Buy</button>
+                        </div>
+                    </div>
+                </section>
+                <section id="shipping">
+                    <div class="shipping">
+                        <h1>--- Shipping Details ---</h1>
+
+                        <p>Order processing time Orders are processed within 1 to 2 business days after confirmation<br>
+                            Shipping time Delivery usually takes 3 to 7 business days depending on your location<br>
+                            Shipping charges Shipping charges will be calculated at checkout.
+                            Free shipping Free shipping is available on orders above 999 rupees
+                            Order tracking Once your order is shipped you will receive a tracking ID by SMS or email<br>
+                            Delivery partners We use trusted courier services for safe delivery<br><br>
+                            Delivery areas We deliver across India<br>
+                            Delays Delivery may be delayed due to weather holidays or other unexpected issues
+                            Contact For any shipping questions please contact our support team.</p>
+                </section>
+            </div>
+
+            <section id="log">
+   <div class="login-box">
+    <h2>Login</h2>
+
+    <form onsubmit="return validateLogin()">
+        <input type="text" id="username" placeholder="Enter Username" required>
+        <input type="password" id="password" placeholder="Enter Password" required>
+        <button type="submit">Login</button>
+    </form>
+
+    <div id="message" class="msg"></div>
+</div>
+</section>
+
+<script>
+
+    function validateLogin() {
+        let user = document.getElementById("username").value;
+        let pass = document.getElementById("password").value;
+        let msg = document.getElementById("message");
+
+        
+        if(user === "Nilesh" && pass === "87") {
+            msg.innerHTML = "Login Successful!";
+            msg.className = "msg success";
+            return false; 
+        } else {
+            msg.innerHTML = "Invalid Username or Password";
+            msg.className = "msg error";
+            return false;
+        }
+    }
+</script>
+        </div>
+    </div>
+
+    <script>
+        function openPopup(imgSrc, title, price) {
+           let popup = document.querySelector(".popup");
+
+if (!popup) {
+    popup = document.createElement("div");
+    popup.className = "popup";
+    document.body.appendChild(popup);
+}
+
+            popup.innerHTML = `
+<img src="${imgSrc}" class="popup-img">
+<h3>${title}</h3>
+<h1>${price}</h1>
+
+<form onsubmit="return handleSubmit(event)">
+
+<label>Size</label>
+<select required>
+    <option value="">Select size</option>
+    <option>S</option>
+    <option>M</option>
+    <option>L</option>
+    <option>XL</option>
+</select>
+
+<label>Payment Method</label>
+<select required>
+    <option value="">Select payment</option>
+    <option>Cash on Delivery</option>
+    <option>UPI</option>
+    <option>Credit Card</option>
+</select>
+
+<label>Address</label>
+<textarea required></textarea>
+
+<div class="actions">
+    <button type="submit">Add to Cart</button>
+    <button type="button" onclick="closePopup()">Close</button>
+</div>
+
+</form>
+`;
+            document.body.appendChild(popup);
+        }
+
+
+        function closePopup() {
+            const popup = document.querySelector(".popup");
+            if (popup) popup.remove();
+        }
+        function addToCart() {
+            alert("Product added to cart!");
+        }
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert("Order placed!");
+            closePopup();
+        }
+    </script>
+</body>
+
+</html>
